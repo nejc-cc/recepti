@@ -10,6 +10,9 @@ se raztezajo čez sestavine, na katere se nanašajo.
 
 - **Preračun količin** - gumbi za 1, 2, 4 ... porcije; slovenska sklanjatev
   enot in sestavin (1 jajce, 3 jajca, 6 jajc); neobvezna druga mera (cups).
+- **Različice** - isti recept v več izvedbah (navadne, brez glutena,
+  veganske ...): gumbi nad količino zamenjajo sestavine, korake, košarico,
+  hranilno vrednost in opombe; `?razlicica=<id>` odpre izbrano.
 - **Dva jezika** - gumb EN/SL preklopi vmesnik in recepte; `?jezik=en` v
   povezavi odpre stran naravnost v angleščini.
 - **Telefon** - pod 700 px privzeto tabela, ki se premika vstran (stolpec s

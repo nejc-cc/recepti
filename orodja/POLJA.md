@@ -63,6 +63,30 @@ Za enotno obliko: `python orodja/oblikuj.py recepti/<ime>.json`.
     koncna_masa stehtana masa KONCNE jedi v g pri osnovni kolicini (neobvezno).
                 Z njo je "na 100 g" natancen; brez nje se racuna iz mase
                 surovih sestavin, ki pri peki in kuhanju izgubijo vodo.
+    razlicice   neobvezno; isti recept v vec izvedbah (navadne, brez glutena,
+                veganske ...). Stran pokaze gumbe "Razlicica" nad kolicino;
+                izbrana doloca sestavine, korake, kosarico, hranila in opombe.
+                  [ { "id": "navadne", "ime": "Navadne",
+                      "opombe": ["samo za to razlicico"],
+                      "en": { "ime": "Regular", "opombe": ["..."] } }, ... ]
+                PRVA je osnova: zanjo veljajo sestavine in koraki, kot so
+                zapisani. "id" so male crke brez presledkov in se ne menja
+                (je v povezavi ?razlicica=<id> in v spominu naprave).
+                Sestavine so UNIJA vseh razlicic, v vrstnem redu tabele.
+                Pri sestavini ali koraku:
+                  "samo": ["veganske"]        je samo v nastetih razlicicah
+                  "razlicice": {
+                    "brez-jajc": false,       v tej razlicici je NI
+                    "brez-glutena": { "kol": 220, "ime": "brezglutenske moke",
+                      "kratko": "...", "nakup": "Brezglutenska moka",
+                      "en": { "ime": "gluten-free flour blend", "kratko": "..." } } }
+                Zamenjava povozi samo navedena polja (kol, enota, ime, kratko,
+                nakup, hranilo, gramov ...; pri koraku besedilo, slog). Ce
+                zamenja ime, kratko ali besedilo, mora imeti "en" z istim
+                poljem. "vrstice" korakov se stejejo po VSEH sestavinah;
+                stran jih sama prestavi na vidne. Korak, ki mu v razlicici ne
+                ostane nobena sestavina, izgine. Kazalo isce po osnovni
+                razlicici. Opombe razlicice se izpisejo pred skupnimi.
     fotke       neobvezno; opisi fotografij. Fotke same so datoteke v fotke/
                 (ni v gitu): fotke/<ime>.jpg je naslovna, fotke/<ime>-<n>.jpg
                 dodatna n (jpg, png, webp; vrstni red po n). Kljuc je

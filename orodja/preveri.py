@@ -12,7 +12,9 @@ vsak recept, v slovenscini in anglescini, v 360 px sirokem okvirju
 - da se stran na telefonu ne siri cez rob (vodoravni drsnik),
 - v anglescini: da ni ostalo slovensko besedilo vmesnika,
 - fotke: da se vse nalozijo, da se ogled odpre in zapre in da klik na
-  fotko koraka ne odkljuka koraka.
+  fotko koraka ne odkljuka koraka,
+- razlicice: da se vsaka izbere in izrise (tabela, hranila), brez
+  slovenskega vmesnika v anglescini in brez sirjenja cez rob.
 
 Izhodna koda 1 ob kateri koli tezavi. Edge je privzet v Windows; drugo pot
 nastavi v okolju EDGE.
@@ -43,7 +45,7 @@ SLOVENSKO = [
     "Ni vračunano", "Išči po", "Počisti", "Kaj imaš doma", "receptov",
     "Recept ·", "Energija", "Manjka ena", "Beri po vrsticah", "Lahko skuhaš",
     "Kaj imam doma", "S temi sestavinami", "Manjkata dve", "imaš vse", "po inženirsko",
-    "Fotografije",
+    "Fotografije", "Različica",
 ]
 
 OVOJ = """<!DOCTYPE html><meta charset="utf-8"><pre id="izid">cakam</pre>
@@ -67,6 +69,7 @@ function naslednja(i) {
           var besedilo = d.body.innerText;
           SLO.forEach(function (b) { if (besedilo.indexOf(b) !== -1) r.tezave.push('slovensko: "' + b + '"'); });
         }
+        razlicice(d, s, r);
         /* fotke pod robom okvirja se nalagajo lenobno - za preizkus vse takoj */
         [].forEach.call(d.querySelectorAll('img[loading=lazy]'), function (im) { im.loading = 'eager'; });
       } catch (e) { r.tezave.push('preizkus ni uspel: ' + e.message); }
@@ -86,6 +89,24 @@ function naslednja(i) {
   };
   f.src = s.pot + (s.pot.indexOf('?') === -1 ? '?' : '&') + 'jezik=' + s.jezik;
   document.body.appendChild(f);
+}
+/* Razlicice: vsaka se izrise (tabela s sestavinami in koraki, hranila), stran
+   se ne razsiri cez telefon, v anglescini ni slovenskega vmesnika. */
+function razlicice(d, s, r) {
+  var gumbi = d.querySelectorAll('.razlicice button');
+  [].forEach.call(gumbi, function (g) {
+    g.click();
+    var ime = g.textContent;
+    if (g.getAttribute('aria-pressed') !== 'true') r.tezave.push('razlicica "' + ime + '" se ne izbere');
+    if (!d.querySelector('table.recept td.sestavina') || !d.querySelector('table.recept td.korak')) r.tezave.push('razlicica "' + ime + '": prazna tabela');
+    if (!d.querySelector('.hranila')) r.tezave.push('razlicica "' + ime + '": ni hranilne vrednosti');
+    if (d.documentElement.scrollWidth > SIRINA + 2) r.tezave.push('razlicica "' + ime + '": sirse od telefona');
+    if (s.jezik === 'en') {
+      var besedilo = d.body.innerText;
+      SLO.forEach(function (b) { if (besedilo.indexOf(b) !== -1) r.tezave.push('razlicica "' + ime + '" slovensko: "' + b + '"'); });
+    }
+  });
+  if (gumbi.length) gumbi[0].click();
 }
 /* Fotke: vse se nalozijo; ogled se odpre in z Esc zapre; fotka koraka ne
    odkljuka koraka. Najprej vidna fotka koraka (na 360 px je privzeto tabela). */

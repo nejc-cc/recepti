@@ -137,14 +137,84 @@ def kljuc_sestavine(s):
     return re.sub(r"<[^>]+>", "", str(k)).replace("&nbsp;", " ").strip().lower()
 
 
+# --- razlicice --------------------------------------------------------------
+def idji_razlicic(d):
+    """[None] za recept brez razlicic - zanke po razlicicah so tako enake za oba."""
+    return [r.get("id") for r in d.get("razlicice") or []] or [None]
+
+
+def v_razlicici(x, rid):
+    """Sestavina ali korak, kot velja v razlicici rid; None = tam je ni.
+    Zrcali vRazlicici() v recept.js."""
+    if rid is None:
+        return x
+    if x.get("samo") is not None and rid not in x["samo"]:
+        return None
+    z = (x.get("razlicice") or {}).get(rid)
+    if z is False:
+        return None
+    return dict(x, **z) if z else x
+
+
+def sestavine_razlicice(d, rid):
+    return [u for u in (v_razlicici(s, rid) for s in d.get("sestavine", [])) if u]
+
+
+def tezave_razlicic(d):
+    """Napacni id-ji in manjkajoci prevodi - stran bi jih tiho prezrla."""
+    razl = d.get("razlicice") or []
+    if not razl:
+        for x in d.get("sestavine", []) + d.get("koraki", []):
+            if x.get("samo") is not None or x.get("razlicice") is not None:
+                return ['sestavina ali korak ima "samo"/"razlicice", recept pa nima seznama "razlicice"']
+        return []
+    idji, ven = [r.get("id") for r in razl], []
+    if len(set(idji)) != len(idji) or None in idji:
+        ven.append('vsaka razlicica rabi svoj "id"')
+    for r in razl:
+        if not r.get("ime"):
+            ven.append('razlicica "%s" nima imena' % r.get("id"))
+        if d.get("en") and not (r.get("en") or {}).get("ime"):
+            ven.append('razlicica "%s" nima angleskega imena (en.ime)' % r.get("id"))
+        if r.get("opombe") and d.get("en") and not (r.get("en") or {}).get("opombe"):
+            ven.append('opombe razlicice "%s" niso prevedene (en.opombe)' % r.get("id"))
+    for vrsta, seznam in (("sestavina", d.get("sestavine", [])), ("korak", d.get("koraki", []))):
+        for i, x in enumerate(seznam, 1):
+            for rid in list(x.get("samo") or []) + list(x.get("razlicice") or {}):
+                if rid not in idji:
+                    ven.append('%s %d: razlicice "%s" ni' % (vrsta, i, rid))
+            for rid, z in (x.get("razlicice") or {}).items():
+                if not isinstance(z, dict):
+                    if z is not False:
+                        ven.append('%s %d, "%s": zamenjava mora biti objekt ali false' % (vrsta, i, rid))
+                    continue
+                for polje in ("ime", "kratko", "besedilo"):
+                    if z.get(polje) is not None and d.get("en") and (z.get("en") or {}).get(polje) is None:
+                        ven.append('%s %d, "%s": "%s" ni prevedeno (en.%s v zamenjavi)' % (vrsta, i, rid, polje, polje))
+    for rid in idji:
+        if not sestavine_razlicice(d, rid):
+            ven.append('razlicica "%s" nima nobene sestavine' % rid)
+    return ven
+
+
 def tezave_hranil(d, H):
     """Sestavine, ki jih stran ne bo znala vracunati. Zrcali recept.js:
     kljuc = hranilo | nakup | kratko | ime; masa = gramov | kol*enota | kol*kos.
-    Namenoma izpuscene ("hranilo": false) niso tezava."""
+    Namenoma izpuscene ("hranilo": false) niso tezava. Pri receptu z
+    razlicicami se preveri vsaka (iste tezave se izpisejo enkrat)."""
     if d.get("hranila") is False:
         return []
+    ven = []
+    for rid in idji_razlicic(d):
+        for t in _tezave_hranil(sestavine_razlicice(d, rid), H):
+            if t not in ven:
+                ven.append(t)
+    return ven
+
+
+def _tezave_hranil(sestavine, H):
     baza, enote, ven = H["sestavine"], H["enote"], []
-    for s in d.get("sestavine", []):
+    for s in sestavine:
         if s.get("hranilo") is False:
             continue
         k = kljuc_sestavine(s)
@@ -185,7 +255,8 @@ def sestavine_za_iskanje(d):
     ze normaliziran za nakupovalni seznam. nakup: false (voda, sol iz
     mlincka) izpade - po tem nihce ne isce."""
     ven = []
-    for s in d.get("sestavine", []):
+    # pri receptu z razlicicami isce kazalo po osnovni (prvi)
+    for s in sestavine_razlicice(d, idji_razlicic(d)[0]):
         if s.get("nakup") is False:
             continue
         ime = s.get("nakup")
@@ -616,6 +687,8 @@ def main():
             print("   prevod %s: %s" % (ime, t))
         for t in tezave_pecice(d):
             print("   pecica %s: %s" % (ime, t))
+        for t in tezave_razlicic(d):
+            print("   razlicice %s: %s" % (ime, t))
         if KAT is not None and d.get("kategorija") and d["kategorija"].lower() not in KAT:
             print('   prevod %s: kategorija "%s" ni v jezik.js' % (ime, d["kategorija"]))
 

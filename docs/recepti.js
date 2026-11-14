@@ -2,7 +2,7 @@
 window.RECEPTI = [
   {
     "datoteka": "recept/govedina-po-mongolsko.html",
-    "v": "6ffd24f7",
+    "v": "cd08e70c",
     "naslov": "Govedina po mongolsko",
     "kategorija": "glavna jed",
     "povzetek": "Tanki trakovi marinirane govedine, hitro zapečeni s porom in prelivom iz ostrigine in sojine omake.",
@@ -33,8 +33,58 @@ window.RECEPTI = [
     "povzetek_en": "Thin strips of marinated beef, quickly seared with leek and a sauce of oyster and soy sauce."
   },
   {
+    "datoteka": "recept/piscancji-kruh-z-vrocim-medom.html",
+    "v": "7800e8b2",
+    "naslov": "Piščančji kruh z vročim medom",
+    "kategorija": "glavna jed",
+    "povzetek": "Prepolovljen hlebec s česnovim maslom, mozzarello in piščancem v pikantnem medu; 10–15 min na 190 °C, zraven medeno-česnov aioli.",
+    "sestavine": [
+      "Dimljena paprika",
+      "Francoski ali italijanski hlebec",
+      "Koruzni škrob",
+      "Limona",
+      "Majoneza",
+      "Maslo",
+      "Med",
+      "Olivno olje",
+      "Parmezan",
+      "Peteršilj",
+      "Pikantna omaka",
+      "Piščančje prsi (file)",
+      "Ribana mozzarella",
+      "Čebula v prahu",
+      "Česen",
+      "Česen v prahu",
+      "Čili v prahu",
+      "Čilijevi kosmiči"
+    ],
+    "sestavine_en": [
+      "Butter",
+      "Chicken breast",
+      "Chilli flakes",
+      "Chilli powder",
+      "Cornflour",
+      "French or Italian loaf",
+      "Garlic",
+      "Garlic powder",
+      "Grated mozzarella",
+      "Honey",
+      "Hot sauce",
+      "Lemon",
+      "Mayonnaise",
+      "Olive oil",
+      "Onion powder",
+      "Parmesan",
+      "Parsley",
+      "Smoked paprika"
+    ],
+    "ikona": "🥖",
+    "naslov_en": "Hot honey garlic chicken bread",
+    "povzetek_en": "A split loaf with garlic butter, mozzarella and hot honey chicken; 10–15 min at 190 °C, with a hot honey garlic aioli on the side."
+  },
+  {
     "datoteka": "recept/piscancji-zur.html",
-    "v": "deab304d",
+    "v": "f745224e",
     "naslov": "Piščančji žur",
     "kategorija": "glavna jed",
     "povzetek": "Potolčen piščančji file, obložen s pršutom in sirom ter prelit s smetano; 45 min na 220 °C.",
@@ -60,7 +110,7 @@ window.RECEPTI = [
   },
   {
     "datoteka": "recept/tajvanski-popcorn-piscanec.html",
-    "v": "25a3b241",
+    "v": "60ba7b3f",
     "naslov": "Tajvanski popcorn piščanec",
     "kategorija": "glavna jed",
     "povzetek": "Marinirana piščančja stegna, obvaljana v grobem krompirjevem škrobu, iz cvrtnika na vroč zrak; s tajsko baziliko in posipom petih začimb.",
@@ -98,7 +148,7 @@ window.RECEPTI = [
   },
   {
     "datoteka": "recept/svinjska-enolocnica-z-grahom.html",
-    "v": "ac36a5fd",
+    "v": "c3529d6f",
     "naslov": "Svinjska enolončnica z grahom",
     "kategorija": "jed na žlico",
     "povzetek": "Svinjska ribica, krompir in grah v jušni osnovi s paradižnikovo mezgo in lovorjem; približno 1 h kuhanja.",
@@ -130,7 +180,7 @@ window.RECEPTI = [
   },
   {
     "datoteka": "recept/korejska-sojina-juha.html",
-    "v": "b6800651",
+    "v": "c0d84ce6",
     "naslov": "Korejska sojina juha",
     "kategorija": "juha",
     "povzetek": "Gosta enolončnica s korejsko sojino pasto (miso juha), mleto govedino, školjkami ali rakci in zelenjavo; približno 15 min kuhanja.",
@@ -162,7 +212,7 @@ window.RECEPTI = [
   },
   {
     "datoteka": "recept/ciabatta.html",
-    "v": "4bbe6680",
+    "v": "6cc72d55",
     "naslov": "Ciabatta",
     "kategorija": "kruh",
     "povzetek": "Mokro testo s 77 % hidracije, počiva čez noč, peče se 40 min na 200 °C.",
@@ -183,7 +233,7 @@ window.RECEPTI = [
   },
   {
     "datoteka": "recept/prepovedan-kruh.html",
-    "v": "53f3437c",
+    "v": "4c5bbb6e",
     "naslov": "Prepovedan kruh",
     "kategorija": "kruh",
     "povzetek": "Ciabatta s čilijem, ocvirki in praženo čebulo — ker je enostavno predober. Počiva čez noč, 40 min na 200 °C.",
@@ -210,7 +260,7 @@ window.RECEPTI = [
   },
   {
     "datoteka": "recept/vroca-cokolada.html",
-    "v": "8ad6da54",
+    "v": "dcf25cb4",
     "naslov": "Vroča čokolada",
     "kategorija": "pijača",
     "povzetek": "Prava vroča čokolada iz stopljene čokolade — mleko se vmešava po žlicah, da ne ostane peščena.",
@@ -232,7 +282,7 @@ window.RECEPTI = [
   },
   {
     "datoteka": "recept/brownie-v-2-minutah.html",
-    "v": "74b939a8",
+    "v": "b8e23204",
     "naslov": "Brownie v 2 minutah",
     "kategorija": "sladica",
     "povzetek": "Tri sestavine — jabolko, jajce in nesladkan kakav — zblendane in v mikrovalovki v 2–3 minutah; brez moke.",
@@ -251,8 +301,44 @@ window.RECEPTI = [
     "povzetek_en": "Three ingredients — apple, egg and unsweetened cocoa — blended and cooked in the microwave in 2–3 minutes; no flour."
   },
   {
+    "datoteka": "recept/cimetove-rolice.html",
+    "v": "ff546dde",
+    "naslov": "Cimetove rolice",
+    "kategorija": "sladica",
+    "povzetek": "Velike, mehke kvašene rolice z nadevom iz rjavega sladkorja in cimeta ter prelivom iz kremnega sira; 20–25 min na 175 °C.",
+    "sestavine": [
+      "Jajca",
+      "Kremni sir",
+      "Kristalni sladkor",
+      "Krušna moka",
+      "Maslo",
+      "Mleko",
+      "Mleti cimet",
+      "Rjavi sladkor",
+      "Sladkor v prahu",
+      "Suhi kvas",
+      "Vanilijev ekstrakt"
+    ],
+    "sestavine_en": [
+      "Brown sugar",
+      "Butter",
+      "Cream cheese",
+      "Dried yeast",
+      "Eggs",
+      "Granulated sugar",
+      "Ground cinnamon",
+      "Icing sugar",
+      "Milk",
+      "Strong bread flour",
+      "Vanilla extract"
+    ],
+    "ikona": "🥐",
+    "naslov_en": "Cinnamon rolls",
+    "povzetek_en": "Big, soft yeasted cinnamon rolls with a brown sugar and cinnamon filling and cream cheese frosting; 20–25 min at 175 °C."
+  },
+  {
     "datoteka": "recept/creme-brulee.html",
-    "v": "6ba16b61",
+    "v": "2fc73777",
     "naslov": "Crème brûlée",
     "kategorija": "sladica",
     "povzetek": "Svilnata smetanova krema iz osmih rumenjakov; 1 h na 120 °C v vodni kopeli, 8 ur hlajenja, na koncu karamelizirana skorjica.",
@@ -276,7 +362,7 @@ window.RECEPTI = [
   },
   {
     "datoteka": "recept/fizolovi-browniji.html",
-    "v": "8157f8e6",
+    "v": "79f45abe",
     "naslov": "Fižolovi browniji",
     "kategorija": "sladica",
     "povzetek": "Brez moke in dodanega sladkorja — konzerva fižola, datlji in proteini; 33 min na 180 °C.",
@@ -305,7 +391,7 @@ window.RECEPTI = [
   },
   {
     "datoteka": "recept/rizev-narastek.html",
-    "v": "6838d20f",
+    "v": "74f01d69",
     "naslov": "Rižev narastek",
     "kategorija": "sladica",
     "povzetek": "Klasičen puhast rižev narastek: riž, kuhan v mleku, penasto maslo z rumenjaki in sneg iz beljakov; peče se na 180 °C.",
@@ -335,7 +421,7 @@ window.RECEPTI = [
   },
   {
     "datoteka": "recept/tiramisu.html",
-    "v": "0befd8d8",
+    "v": "15959e60",
     "naslov": "Tiramisu",
     "kategorija": "sladica",
     "povzetek": "Izvirna različica s sladko marsalo — zabajone nad soparo, mascarpone in stepena smetana; 4 ure v hladilniku.",
@@ -365,7 +451,7 @@ window.RECEPTI = [
   },
   {
     "datoteka": "recept/torta-di-mele.html",
-    "v": "0a7bf5a3",
+    "v": "7d339c02",
     "naslov": "Torta di mele",
     "kategorija": "sladica",
     "povzetek": "Italijanska jabolčna torta z malo moke in veliko jabolk; 10 min na 200 °C, nato 40 min na 180 °C.",
@@ -397,7 +483,7 @@ window.RECEPTI = [
   },
   {
     "datoteka": "recept/cokoladni-sufle.html",
-    "v": "e4a6e161",
+    "v": "ad84ee2a",
     "naslov": "Čokoladni suflé",
     "kategorija": "sladica",
     "povzetek": "Suflé iz 70-odstotne čokolade v dveh ramekinih; 15 min na 190 °C, postreže se takoj.",
@@ -423,7 +509,7 @@ window.RECEPTI = [
   },
   {
     "datoteka": "recept/hacapuri.html",
-    "v": "8a9e3fcd",
+    "v": "42139189",
     "naslov": "Hačapuri",
     "kategorija": "slano pecivo",
     "povzetek": "Gruzijski sirovi čolniči iz kvašenega testa — tri vrste sira, rumenjak na sredino; 20–25 min na 200 °C.",
@@ -453,7 +539,7 @@ window.RECEPTI = [
   },
   {
     "datoteka": "recept/slana-pletenica-s-sunko-in-hrenom.html",
-    "v": "2e4cfeb3",
+    "v": "0961d438",
     "naslov": "Slana pletenica s šunko in hrenom",
     "kategorija": "slano pecivo",
     "povzetek": "Mehko kvašeno testo z maslom in kislo smetano, nadevano s hrenovim namazom in dimljeno šunko; 30–40 min na 180 °C.",
@@ -487,7 +573,7 @@ window.RECEPTI = [
   },
   {
     "datoteka": "recept/peceni-ovseni-kosmici.html",
-    "v": "671ae38c",
+    "v": "ef8344d9",
     "naslov": "Pečeni ovseni kosmiči",
     "kategorija": "zajtrk",
     "povzetek": "Zmečkani banani in jajci, ovseni kosmiči in čokoladni proteini, sadje ali čokolada po želji; 40 min na 180 °C.",
@@ -511,10 +597,10 @@ window.RECEPTI = [
   }
 ];
 window.RECEPTI_PODVIRI = {
-  "_assets/recept.css": "d33ada3e",
+  "_assets/recept.css": "840f633f",
   "_assets/kazalo.js": "08387e24",
   "_assets/tema.js": "89542f8b",
-  "_assets/recept.js": "45427cff",
+  "_assets/recept.js": "44e8f1e9",
   "_assets/jezik.js": "00903d2d"
 };
-window.RECEPTI_OSNOVE = {"sl": ["Beli poper", "Goveja jušna osnova v gelu (Knorr)", "Kitajskih pet začimb (five spice)", "Lovorjev list", "Pecilni prašek", "Rožmarin", "Sol", "Vinski kamen (cream of tartar)", "Čebula v prahu", "Česen v prahu"], "en": ["Baking powder", "Bay leaf", "Beef stock (gel)", "Chinese five spice", "Cream of tartar", "Garlic powder", "Onion powder", "Rosemary", "Salt", "White pepper"]};
+window.RECEPTI_OSNOVE = {"sl": ["Beli poper", "Dimljena paprika", "Goveja jušna osnova v gelu (Knorr)", "Kitajskih pet začimb (five spice)", "Lovorjev list", "Pecilni prašek", "Peteršilj", "Rožmarin", "Sol", "Vinski kamen (cream of tartar)", "Čebula v prahu", "Česen v prahu", "Čili v prahu", "Čilijevi kosmiči"], "en": ["Baking powder", "Bay leaf", "Beef stock (gel)", "Chilli flakes", "Chilli powder", "Chinese five spice", "Cream of tartar", "Garlic powder", "Onion powder", "Parsley", "Rosemary", "Salt", "Smoked paprika", "White pepper"]};

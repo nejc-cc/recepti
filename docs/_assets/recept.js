@@ -47,6 +47,25 @@
     (en.koraki || []).forEach(function (b, i) {
       if (r.koraki && r.koraki[i] && typeof b === 'string') r.koraki[i].besedilo = b;
     });
+    /* Razlicice nosijo prevod kar ob sebi ("en" v razlicici in v vsaki
+       zamenjavi pri sestavini ali koraku) - blok "en" zanje ni primeren,
+       ker ni seznam po indeksu. */
+    (r.razlicice || []).forEach(function (v) {
+      if (!v.en) return;
+      if (v.en.ime !== undefined) v.ime = v.en.ime;
+      if (v.en.opombe) v.opombe = v.en.opombe;
+    });
+    (r.sestavine || []).concat(r.koraki || []).forEach(function (x) {
+      var z = x.razlicice || {};
+      for (var id in z) {
+        var e = z[id] && z[id].en;
+        if (!e) continue;
+        if (e.ime !== undefined) z[id].ime = e.ime;
+        if (e.kratko !== undefined) z[id].kratko = e.kratko;
+        if (e.enota !== undefined) z[id].enota_prikaz = e.enota;
+        if (e.besedilo !== undefined) z[id].besedilo = e.besedilo;
+      }
+    });
     if (en.plasti && r.plasti) {
       if (en.plasti.naslov) r.plasti.naslov = en.plasti.naslov;
       (en.plasti.od_zgoraj || []).forEach(function (ime, i) {
@@ -62,6 +81,43 @@
   var oblikeGumb = (R.osnova && R.osnova.oblike_gumb) || oblike;
   var izbire = R.izbire || [];
   var stanje = osnova;
+
+  /* --- razlicice -------------------------------------------------------
+     Isti recept v vec izvedbah (navadne, brez glutena, veganske ...):
+       "razlicice": [{"id": "navadne", "ime": "Navadne", "opombe": [...]}, ...]
+     Prva je osnova - zanjo veljajo sestavine in koraki, kot so zapisani.
+     Sestavina in korak imata lahko
+       "razlicice": { "<id>": { polja, ki se zamenjajo } | false }   (false = ni je)
+       "samo": ["<id>", ...]                                          (samo v teh)
+     Vrstice tabele so VSE sestavine po vrsti (unija); izbrana razlicica
+     skrite izpusti, obsegi korakov ("vrstice") pa se prestejejo na vidne.
+     Indeksi za odkljukanje (data-s, data-k) ostanejo izvirni.
+     Izbira: ?razlicica=<id> v naslovu, sicer zadnja izbrana na tej napravi. */
+  var RAZLICICE = R.razlicice || [];
+  var RAZLICICA_KLJUC = 'recepti-razlicica-' + (location.pathname.split('/').pop() || 'recept');
+  var razlicica = RAZLICICE.length ? RAZLICICE[0].id : null;
+  function jeRazlicica(id) { return RAZLICICE.some(function (v) { return v.id === id; }); }
+  if (razlicica) {
+    var zeljena = (/[?&]razlicica=([^&#]+)/.exec(location.search) || [])[1];
+    try { zeljena = zeljena ? decodeURIComponent(zeljena) : localStorage.getItem(RAZLICICA_KLJUC); } catch (e) {}
+    if (zeljena && jeRazlicica(zeljena)) razlicica = zeljena;
+  }
+  function izbranaRazlicica() {
+    for (var i = 0; i < RAZLICICE.length; i++) if (RAZLICICE[i].id === razlicica) return RAZLICICE[i];
+    return null;
+  }
+  /* sestavina ali korak, kot velja v izbrani razlicici; null = tam je ni */
+  function vRazlicici(x) {
+    if (!razlicica || !x) return x;
+    if (x.samo && x.samo.indexOf(razlicica) === -1) return null;
+    var z = x.razlicice ? x.razlicice[razlicica] : undefined;
+    if (z === false) return null;
+    if (!z) return x;
+    var u = {}, k;
+    for (k in x) u[k] = x[k];
+    for (k in z) u[k] = z[k];
+    return u;
+  }
 
   /* --- pomozne --- */
   function stevilo(v) {
@@ -174,13 +230,12 @@
      tam zacne, v prvo kolono, ki je ne zaseda korak iz vrstic nad njo. Koraki
      si zato kolone delijo ("stepaj" zgoraj, "raztopi" nize v isti koloni).
      zas[vrsta][kolona] = indeks koraka; luknja = undefined. */
-  function mreza(s, koraki) {
-    var N = s.length, zas = [], mesto = [], kolon = 0;
-    var obsegi = koraki.map(function (k) { return obseg(k, N); });
+  function mreza(N, obsegi) {
+    var zas = [], mesto = [], kolon = 0;
     for (var r = 1; r <= N + 1; r++) zas[r] = [];
     for (r = 1; r <= N; r++) {
       var c = 1;
-      for (var j = 0; j < koraki.length; j++) {
+      for (var j = 0; j < obsegi.length; j++) {
         if (obsegi[j][0] !== r) continue;
         while (zas[r][c] !== undefined) c++;
         mesto[j] = c;
@@ -192,10 +247,36 @@
     return { zas: zas, obsegi: obsegi, kolon: kolon };
   }
 
+  /* Kaj se izrise: sestavine in koraki izbrane razlicice.
+       sest[x]   = { s: sestavina za prikaz, izv: slovenski izvirnik (kosarica,
+                     hranila), i: izvirni indeks }
+       koraki[x] = { k: korak, j: izvirni indeks, od, do: vrstice med VIDNIMI }
+     Brez razlicic je to recept, kot je zapisan (isti obsegi kot prej). */
+  function pogled() {
+    var vse = R.sestavine || [], izv = RS.sestavine || [];
+    var sest = [], nova = [], koraki = [];
+    for (var i = 0; i < vse.length; i++) {
+      var u = vRazlicici(vse[i]);
+      nova[i] = u ? sest.length + 1 : 0;
+      if (u) sest.push({ s: u, izv: vRazlicici(izv[i]) || u, i: i });
+    }
+    (R.koraki || []).forEach(function (k, j) {
+      var o = obseg(k, vse.length);
+      if (!razlicica) { koraki.push({ k: k, j: j, od: o[0], do: o[1] }); return; }
+      var u = vRazlicici(k), a = 0, b = 0;
+      if (!u) return;
+      for (var r = o[0]; r <= Math.min(o[1], vse.length); r++) {
+        if (nova[r - 1]) { if (!a) a = nova[r - 1]; b = nova[r - 1]; }
+      }
+      if (a) koraki.push({ k: u, j: j, od: a, do: b });   /* brez vidnih sestavin koraka ni */
+    });
+    return { sest: sest, koraki: koraki };
+  }
+
   function tabela(n) {
-    var s = R.sestavine || [], koraki = R.koraki || [];
+    var P = pogled(), s = P.sest, koraki = P.koraki;
     var stolpcev = 1 + koraki.length;
-    var m = mreza(s, koraki), zas = m.zas;
+    var m = mreza(s.length, koraki.map(function (x) { return [x.od, x.do]; })), zas = m.zas;
     var h = '<table class="recept"><tbody>';
     if (R.predgretje) {
       h += '<tr><td class="predgretje" colspan="' + stolpcev + '">' + vstavi(R.predgretje, n) + '</td></tr>';
@@ -203,15 +284,16 @@
     for (var i = 0; i < s.length; i++) {
       var r = i + 1;
       /* data-s in data-k sta zasidra za odkljukanje med kuhanjem; indeksi so
-         stabilni, ker so vezani na vrstni red v receptu, ne na kolicino. */
-      h += '<tr><td class="sestavina" data-s="' + i + '">' + sestavinaNiz(s[i], n) + '</td>';
+         stabilni, ker so vezani na vrstni red v receptu, ne na kolicino ali
+         razlicico. */
+      h += '<tr><td class="sestavina" data-s="' + s[i].i + '">' + sestavinaNiz(s[i].s, n) + '</td>';
       for (var c = 1; c <= m.kolon; c++) {
         var j = zas[r][c];
         if (j !== undefined) {
           if (m.obsegi[j][0] !== r) continue;          /* pokriva ga rowspan od zgoraj */
-          h += '<td class="' + razred(koraki[j]) + '" data-k="' + j + '" rowspan="' +
+          h += '<td class="' + razred(koraki[j].k) + '" data-k="' + koraki[j].j + '" rowspan="' +
                (Math.min(m.obsegi[j][1], s.length) - r + 1) + '">' +
-               vstavi(koraki[j].besedilo, n).replace(/\n/g, '<br>') + gumbFotkeKoraka(j) + '</td>';
+               vstavi(koraki[j].k.besedilo, n).replace(/\n/g, '<br>') + gumbFotkeKoraka(koraki[j].j) + '</td>';
         } else {
           /* Luknja dobi prazno celico na istem mestu, kjer je bil prej prazen
              prostor. Na namizju je brez obrob (videz enak). V telefonski
@@ -230,27 +312,27 @@
 
   /* --- zlozen prikaz (telefon) --- */
   function zlozeno(n) {
-    var s = R.sestavine || [], koraki = R.koraki || [];
+    var P = pogled(), s = P.sest, koraki = P.koraki;
     var h = '';
     if (R.predgretje) h += '<div class="predgretje-box">' + vstavi(R.predgretje, n) + '</div>';
     h += '<h2>' + t('Sestavine', 'Ingredients') + '</h2><ul class="sestavine">';
-    for (var i = 0; i < s.length; i++) h += '<li data-s="' + i + '">' + sestavinaNiz(s[i], n) + '</li>';
+    for (var i = 0; i < s.length; i++) h += '<li data-s="' + s[i].i + '">' + sestavinaNiz(s[i].s, n) + '</li>';
     h += '</ul><h2>' + t('Postopek', 'Method') + '</h2><ol class="koraki">';
     for (var j = 0; j < koraki.length; j++) {
-      var o = obseg(koraki[j], s.length);
-      var besedilo = vstavi(koraki[j].besedilo, n).replace(/\n/g, ' ');
+      var o = [koraki[j].od, koraki[j].do];
+      var besedilo = vstavi(koraki[j].k.besedilo, n).replace(/\n/g, ' ');
       var kaj = '';
       if (o[1] - o[0] + 1 < s.length) {
         var imena = [];
         for (var k = o[0] - 1; k < o[1]; k++) {
           if (!s[k]) continue;
-          var ik = s[k].kratko;
-          if (!ik) ik = jeSeznam(s[k].ime) ? ((EN ? s[k].ime[1] : s[k].ime[2]) || s[k].ime[0]) : s[k].ime;
+          var x = s[k].s, ik = x.kratko;
+          if (!ik) ik = jeSeznam(x.ime) ? ((EN ? x.ime[1] : x.ime[2]) || x.ime[0]) : x.ime;
           imena.push(vstavi(ik, n));
         }
         kaj = ' <span style="color:var(--muted)">(' + imena.join(', ') + ')</span>';
       }
-      h += '<li data-k="' + j + '"><b>' + besedilo + '</b>' + kaj + gumbFotkeKoraka(j) + '</li>';
+      h += '<li data-k="' + koraki[j].j + '"><b>' + besedilo + '</b>' + kaj + gumbFotkeKoraka(koraki[j].j) + '</li>';
     }
     return h + '</ol>';
   }
@@ -320,8 +402,8 @@
      kadar recept nima stehtane koncne mase */
   function hranilaRecepta(n) {
     var r = { kcal: 0, b: 0, masa: 0, vrstice: [], ni: [] };
-    (RS.sestavine || []).forEach(function (s, i) {
-      var d = (R.sestavine || [])[i] || s;            /* prikaz: v izbranem jeziku */
+    pogled().sest.forEach(function (x) {
+      var s = x.izv, d = x.s;                         /* izvirnik za kljuce, d za prikaz v izbranem jeziku */
       var ime = brezOznak(vstavi(d.kratko || (jeSeznam(d.ime) ? d.ime[0] : d.ime), n));
       if (s.hranilo === false) { r.ni.push(ime); return; }
       var e = vnosHranila(kljucHranila(s));
@@ -412,7 +494,8 @@
      Vedno iz slovenskega izvirnika (RS): nakupovalni seznam je slovenski,
      ne glede na jezik strani. */
   function zaNakup(n) {
-    var sez = (RS.sestavine || [])
+    var sez = pogled().sest
+      .map(function (x) { return x.izv; })
       .filter(function (s) { return s.nakup !== false; })
       .map(function (s) {
         var ime = typeof s.nakup === 'string' ? s.nakup : (s.kratko || s.ime);
@@ -812,7 +895,7 @@
   var IZVOZ_CSS =
     '.tabela-ovoj{overflow:visible}' +      /* sicer bi siroko tabelo odrezalo */
     '.stran{max-width:none}' +
-    '.kolicina .izbrano{font-weight:600}';
+    '.kolicina .izbrano,.razlicice .izbrano{font-weight:600}';
   var izvozSlog = null;                     /* obljuba: CSS z vgrajenimi pisavami */
   var URL_V_CSS = /url\(\s*(['"]?)([^'")]+)\1\s*\)/g;
 
@@ -866,6 +949,12 @@
     if (kol) {
       kol.innerHTML = '<span class="oznaka">' + t('Količina', 'Makes') + '</span>' +
                       '<span class="izbrano">' + kolicinaNiz(stanje, true) + '</span>';
+    }
+    /* enako razlicica: na sliki pise, katera je */
+    var raz = k.querySelector('.razlicice');
+    if (raz && izbranaRazlicica()) {
+      raz.innerHTML = '<span class="oznaka">' + t('Različica', 'Version') + '</span>' +
+                      '<span class="izbrano">' + izbranaRazlicica().ime + '</span>';
     }
     var od = k.querySelectorAll('.opravljeno');
     for (var j = 0; j < od.length; j++) od[j].classList.remove('opravljeno');
@@ -1053,6 +1142,11 @@
       /* sistemski brskalnik nima nase izbire jezika - zato gre z v naslovu */
       var cilj = location.pathname + location.search;
       if (EN && !/[?&](jezik|lang)=/.test(location.search)) cilj += (location.search ? '&' : '?') + 'jezik=en';
+      /* ... in tudi ne izbrane razlicice (ta je v localStorage te naprave) */
+      if (razlicica && razlicica !== RAZLICICE[0].id) {
+        cilj = cilj.replace(/([?&])razlicica=[^&]*&?/, '$1').replace(/[?&]$/, '');
+        cilj += (cilj.indexOf('?') === -1 ? '?' : '&') + 'razlicica=' + encodeURIComponent(razlicica);
+      }
       brskalnik.href = cilj + '#izvoz-' + stanje;
     }
 
@@ -1129,10 +1223,24 @@
     document.querySelectorAll('.kolicina button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(Number(b.dataset.n) === n));
     });
+    if (RAZLICICE.length) {
+      document.querySelectorAll('.razlicice button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-r') === razlicica));
+      });
+      /* opombe razlicice stojijo pred skupnimi - tam jih isces po preklopu */
+      var op = document.querySelector('.opombe');
+      if (op) op.innerHTML = opombeHtml();
+    }
     izrisiKosarico(n);
     /* na koncu vsakega izrisa, ker tabela in opis nastaneta na novo */
     oznaciOpravljeno();
     zunanjePovezave();
+  }
+
+  function opombeHtml() {
+    var v = izbranaRazlicica();
+    return ((v && v.opombe) || []).concat(R.opombe || [])
+      .map(function (o) { return '<p>' + o + '</p>'; }).join('');
   }
 
   /* --- ogrodje strani --- */
@@ -1164,6 +1272,15 @@
          '<img src="' + nf.velika + '"' + izbiraVelikosti + ' width="' + nf.w + '" height="' + nf.h + '" alt="' +
          atribut(opisFotke(nf) || R.naslov) + '"' + izrezFotke(nf) + '></button>';
   }
+  if (RAZLICICE.length > 1) {
+    /* nad kolicino: najprej KAJ delam, potem koliko */
+    h += '<div class="razlicice" role="group" aria-label="' + t('Različica', 'Version') + '">' +
+         '<span class="oznaka">' + t('Različica', 'Version') + '</span>';
+    RAZLICICE.forEach(function (v) {
+      h += '<button type="button" data-r="' + atribut(v.id) + '">' + v.ime + '</button>';
+    });
+    h += '</div>';
+  }
   if (izbire.length > 1) {
     h += '<div class="kolicina"><span class="oznaka">' + t('Količina', 'Makes') + '</span>';
     izbire.forEach(function (k) {
@@ -1190,7 +1307,9 @@
   /* pokaze se sele, ko je kaj odkljukano */
   h += '<button type="button" class="tanki ponastavi" hidden>' + t('↺ Prični od začetka', '↺ Start over') + '</button>';
   h += '</div><div class="kosarica" hidden></div><div class="obvestilo"></div>';
-  if (R.opombe && R.opombe.length) {
+  if (RAZLICICE.length) {
+    h += '<div class="opombe"></div>';       /* napolni izrisi(), ker so odvisne od razlicice */
+  } else if (R.opombe && R.opombe.length) {
     h += '<div class="opombe">';
     R.opombe.forEach(function (o) { h += '<p>' + o + '</p>'; });
     h += '</div>';
@@ -1214,6 +1333,17 @@
 
   document.querySelectorAll('.kolicina button').forEach(function (b) {
     b.addEventListener('click', function () { stanje = Number(b.dataset.n); izrisi(); });
+  });
+  document.querySelectorAll('.razlicice button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      razlicica = b.getAttribute('data-r');
+      /* osnovna se ne shranjuje - tako nova osnova v receptu velja povsod */
+      try {
+        if (razlicica === RAZLICICE[0].id) localStorage.removeItem(RAZLICICA_KLJUC);
+        else localStorage.setItem(RAZLICICA_KLJUC, razlicica);
+      } catch (e) {}
+      izrisi();
+    });
   });
   var gretje = document.querySelector('.segrej-pecico');
   if (gretje) gumbGretje(gretje);

@@ -15,6 +15,9 @@
 __pycache__/
 
 # --- zasebni recepti: vzdrzuje orodja/naredi.py, ne urejaj rocno ---
+/recepti/ameriske-palacinke.json
+/docs/recept/ameriske-palacinke.html
+/docs/fotke/ameriske-palacinke/
 /recepti/cokoladna-torta-s-kislim-zeljem.json
 /docs/recept/cokoladna-torta-s-kislim-zeljem.html
 /docs/fotke/cokoladna-torta-s-kislim-zeljem/

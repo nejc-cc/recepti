@@ -179,10 +179,12 @@ h1 .pripis {
 .uvod.s-fotko {
   display: grid; align-items: start;
   grid-template-columns: minmax(0, 1fr) minmax(240px, 38%); column-gap: var(--s6);
-  grid-template-rows: auto 1fr;   /* visina fotke gre pod kolicino, ne med opis in kolicino */
+  /* visina fotke gre pod kolicino, ne med opis in kolicino; tri vrstice, ker
+     so levo lahko opis, razlicice in kolicina */
+  grid-template-rows: auto auto 1fr;
 }
 .uvod.s-fotko > * { grid-column: 1; }
-.uvod.s-fotko .naslovna { grid-column: 2; grid-row: 1 / span 2; }
+.uvod.s-fotko .naslovna { grid-column: 2; grid-row: 1 / span 3; }
 .naslovna {
   display: block; width: 100%; margin: 0 0 var(--s6); padding: 0;
   aspect-ratio: 4 / 3; overflow: hidden;
@@ -264,16 +266,20 @@ h1 .pripis {
   .fotke-okno .prejsnja, .fotke-okno .naslednja { top: auto; bottom: var(--s2); margin-top: 0; }
 }
 
-/* ---------- izbira kolicine ---------- */
-.kolicina { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s6); }
-.kolicina .oznaka { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-right: var(--s2); }
-.kolicina button {
+/* ---------- izbira kolicine in razlicice ----------
+   Razlicice (navadne, brez glutena ...) so ista vrsta gumbov, tik nad kolicino. */
+.kolicina, .razlicice { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s6); }
+.razlicice { margin-bottom: var(--s3); }
+.kolicina .oznaka, .razlicice .oznaka { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-right: var(--s2); }
+.kolicina button, .razlicice button {
   font: inherit; font-weight: 600; font-size: .95rem;
   padding: var(--s2) var(--s4); cursor: pointer;
   border: 1px solid var(--line); border-radius: 2px;
   background: transparent; color: var(--text);
 }
-.kolicina button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.kolicina button[aria-pressed="true"], .razlicice button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+/* brez gumbov za kolicino je razlicica zadnja v uvodu - poln razmik do tabele */
+.razlicice:last-child { margin-bottom: var(--s6); }
 
 /* ---------- tabela recepta ---------- */
 .tabela-ovoj { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -563,6 +569,10 @@ ul.kazalo .slicica img { display: block; width: 100%; height: 100%; object-fit: 
 @media print {
   body { background: #fff; color: #000; padding: 0; font-size: 11pt; }
   .kolicina, .nazaj, .akcije, .kosarica, .obvestilo, .tema-gumb, .budnost-gumb, .jezik-gumb, .ha-nazaj, .izvoz-okno, .noga, .prikaz { display: none; }
+  /* od razlicic se natisne samo izbrana, kot navaden napis */
+  .razlicice { margin-bottom: 6pt; }
+  .razlicice button { display: none; }
+  .razlicice button[aria-pressed="true"] { display: inline; border: 0; padding: 0; background: none; color: #000; }
   /* natisnjen recept je za kuhinjo - fotke bi samo porabile crnilo */
   .naslovna, .galerija, .fotka-koraka, .fotke-okno { display: none; }
   /* natisnjen izvod je cist: kar je bilo odkljukano med kuhanjem, se ne vidi */
