@@ -10,7 +10,6 @@
     "oblike_gumb": ["ciabatta", "ciabatti", "ciabatte", "ciabatt"]
   },
   "izbire": [1, 2, 4],
-  "predgretje": "Pečico ogrej na 200&nbsp;°C — zgornji + spodnji grelec",
   "pecica": {"temperatura": 200, "minute": 40, "program": "top_bottom", "hitro_predgretje": true},
   "sestavine": [
     {"kol": 500, "enota": "g", "ime": "moke 00 manitoba", "kratko": "moka", "nakup": "Moka 00 manitoba"},
@@ -27,6 +26,7 @@
     {"besedilo": "dodaj vodo,\nzmešaj\nv testo"},
     {"besedilo": "počiva\npokrito\nčez noč", "slog": "tih"},
     {"besedilo": "razdeli\nna {n}", "slog": "tih"},
+    {"besedilo": "ogrej pečico\nna 200&nbsp;°C,\nzgoraj + spodaj"},
     {"besedilo": "peci\n200&nbsp;°C\n40 min", "slog": "zakljucek"}
   ],
   "opombe": [
@@ -41,7 +41,6 @@
     "naslov": "Forbidden bread",
     "povzetek": "Ciabatta with chili crisp, pork cracklings and crispy fried onions — because it's simply too good. Rests overnight, 40 min at 200 °C.",
     "opis": "Makes <strong>{kolicina}</strong>. A ciabatta that went too far: chili crisp, pork cracklings and crispy fried onions. Everything goes in together, the water last. Read row by row: ingredients on the left, the method moves to the right.",
-    "predgretje": "Preheat the oven to 200&nbsp;°C — top and bottom heat",
     "osnova": {"oblike": ["ciabatta", "ciabattas"]},
     "sestavine": [
       {"ime": "Manitoba 00 flour", "kratko": "flour"},
@@ -57,6 +56,7 @@
       "add the water,\nmix\ninto a dough",
       "rest\ncovered\novernight",
       "divide\ninto {n}",
+      "preheat\nto 200&nbsp;°C,\ntop + bottom",
       "bake\n200&nbsp;°C\n40 min"
     ],
     "opombe": [

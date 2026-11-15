@@ -10,7 +10,6 @@
     "oblike_gumb": ["pletenica", "pletenici", "pletenice", "pletenic"]
   },
   "izbire": [1, 2],
-  "predgretje": "Pečico ogrej na 180&nbsp;°C — zgornji + spodnji grelec",
   "pecica": {"temperatura": 180, "minute": 35, "program": "top_bottom", "hitro_predgretje": true},
   "sestavine": [
     {"kol": 400, "enota": "g", "ime": "bele gladke moke", "kratko": "gladka moka", "nakup": "Gladka moka"},
@@ -33,6 +32,7 @@
     {"besedilo": "razvaljaj v pravokotnik\n0,3–0,5 cm", "vrstice": [1, 8]},
     {"besedilo": "premaži z namazom,\nobloži s šunko,\nzvij v rolado", "vrstice": [1, 10]},
     {"besedilo": "prereži po dolgem,\nprepleti, v pekač,\npremaži z jajcem"},
+    {"besedilo": "ogrej pečico\nna 180&nbsp;°C,\nzgoraj + spodaj"},
     {"besedilo": "peci\n180&nbsp;°C\n30–40 min", "slog": "zakljucek"}
   ],
   "opombe": [
@@ -52,7 +52,6 @@
     "naslov": "Savoury braid with ham and horseradish",
     "povzetek": "Soft yeasted dough with butter and sour cream, filled with creamed horseradish and smoked ham; 30–40 min at 180 °C.",
     "opis": "Makes <strong>{kolicina}</strong>. While it bakes, the horseradish spread soaks into the dough, so the braid is soft and juicy. Read row by row: ingredients on the left, the method moves to the right.",
-    "predgretje": "Preheat the oven to 180&nbsp;°C — top and bottom heat",
     "osnova": {"oblike": ["braid", "braids"]},
     "sestavine": [
       {"ime": "plain white flour", "kratko": "flour"},
@@ -74,6 +73,7 @@
       "roll into a rectangle\n0.3–0.5 cm",
       "spread with the filling,\ncover with ham,\nroll up",
       "cut lengthwise,\nbraid, into the tin,\nbrush with egg",
+      "preheat\nto 180&nbsp;°C,\ntop + bottom",
       "bake\n180&nbsp;°C\n30–40 min"
     ],
     "opombe": [

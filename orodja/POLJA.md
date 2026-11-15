@@ -17,7 +17,12 @@ Za enotno obliko: `python orodja/oblikuj.py recepti/<ime>.json`.
                 oblike_gumb = isto, a za gumbe, ce se sklon razlikuje ("2 hlebca" vs "2 hlebca")
                 oboje je neobvezno
     izbire      gumbi za preracun kolicin; izpusti ali daj eno vrednost, ce preracuna ne rabis
-    predgretje  vrstica cez celo sirino na vrhu tabele (neobvezno)
+    predgretje  vrstica cez celo sirino na vrhu tabele (neobvezno). NE za
+                segrevanje pecice: uporabnik jo prizge sele po zadnjem
+                vzhajanju, zato je to svoj korak tik pred peko, brez "vrstice":
+                  {"besedilo": "ogrej pečico\nna 180&nbsp;°C,\nzgoraj + spodaj"}
+                Pas samo za "Brez peke ...", cvrtnik, mikrovalovko ali maso,
+                ki ne sme cakati (stepeni beljaki - sufle, narastek).
     sestavine   kol = stevilo za "osnovo" (preracuna se samo); enota; ime
                 kol: null      -> brez stevilke (npr. "ščepec soli")
                 skaliraj:false -> stevilka se NE preracunava

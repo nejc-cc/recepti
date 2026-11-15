@@ -10,7 +10,6 @@
     "oblike_gumb": ["porcija", "porciji", "porcije", "porcij"]
   },
   "izbire": [3, 6, 12],
-  "predgretje": "Pečico ogrej na 220&nbsp;°C — zgornji + spodnji grelec",
   "pecica": {"temperatura": 220, "minute": 45, "program": "top_bottom", "hitro_predgretje": true},
   "sestavine": [
     {"kol": 6, "ime": ["piščančji file", "piščančja fileja", "piščančji fileji", "piščančjih filejev"], "kratko": "piščančji file", "nakup": "Piščančje prsi (file)"},
@@ -30,6 +29,7 @@
     {"besedilo": "obloži", "vrstice": [1, 5]},
     {"besedilo": "obloži\ns tankimi\nrezinami", "vrstice": [1, 6]},
     {"besedilo": "prelij", "vrstice": [1, 7]},
+    {"besedilo": "ogrej pečico\nna 220&nbsp;°C,\nzgoraj + spodaj"},
     {"besedilo": "peci\n220&nbsp;°C\n45 min", "vrstice": [1, 8], "slog": "zakljucek"}
   ],
   "opombe": [
@@ -45,7 +45,6 @@
     "naslov": "Chicken party bake",
     "povzetek": "Pounded chicken breast topped with prosciutto and cheese and covered in cream; 45 min at 220 °C.",
     "opis": "For <strong>{kolicina}</strong>. Everything is assembled right in the baking dish: pounded fillets, prosciutto over them, cheese on top and cream over everything — then it just goes in the oven. Read row by row: ingredients on the left, the method moves to the right.",
-    "predgretje": "Preheat the oven to 220&nbsp;°C — top and bottom heat",
     "osnova": {"oblike": ["serving", "servings"]},
     "sestavine": [
       {"ime": ["chicken breast fillet", "chicken breast fillets"], "kratko": "chicken breast"},
@@ -65,6 +64,7 @@
       "cover",
       "cover\nwith thin\nslices",
       "pour over",
+      "preheat\nto 220&nbsp;°C,\ntop + bottom",
       "bake\n220&nbsp;°C\n45 min"
     ],
     "opombe": [

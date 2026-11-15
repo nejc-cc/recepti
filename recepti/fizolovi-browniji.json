@@ -10,7 +10,6 @@
     "oblike_gumb": ["porcija", "porciji", "porcije", "porcij"]
   },
   "izbire": [1, 2, 3, 4],
-  "predgretje": "Pečico ogrej na 180&nbsp;°C — zgornji + spodnji grelec",
   "pecica": {"temperatura": 180, "minute": 33, "program": "top_bottom", "hitro_predgretje": true},
   "sestavine": [
     {"kol": 480, "enota": "g", "ime": "odcejenega rjavega fižola ({n} &times; konzerva 400 g)", "kratko": "rjavi fižol", "nakup": "Rjavi fižol v konzervi", "nakup_kolicina": "{n} × 400 g"},
@@ -29,6 +28,7 @@
     {"besedilo": "odcedi\nin splakni", "vrstice": [1, 1]},
     {"besedilo": "v posodi\nzblendaj\nv gladko zmes", "vrstice": [1, 8]},
     {"besedilo": "v pekač,\nsadje vmešaj in/ali\ndodaj po vrhu +\npotresi čokolado"},
+    {"besedilo": "ogrej pečico\nna 180&nbsp;°C,\nzgoraj + spodaj"},
     {"besedilo": "peci\n180&nbsp;°C\n33 min", "slog": "zakljucek"}
   ],
   "opombe": [
@@ -45,7 +45,6 @@
     "naslov": "Bean brownies",
     "povzetek": "No flour and no added sugar — a can of beans, dates and protein powder; 33 min at 180 °C.",
     "opis": "For <strong>{kolicina}</strong> — one batch is one can of beans, so the whole can gets used. Only the dates sweeten them; there is no flour. Read row by row: ingredients on the left, the method moves to the right.",
-    "predgretje": "Preheat the oven to 180&nbsp;°C — top and bottom heat",
     "osnova": {"oblike": ["batch", "batches"]},
     "sestavine": [
       {"ime": "drained red kidney beans ({n} &times; 400 g can)", "kratko": "kidney beans"},
@@ -63,6 +62,7 @@
       "drain\nand rinse",
       "blend\nin a bowl\nuntil smooth",
       "into the tin,\nfold in fruit and/or\nadd it on top +\nsprinkle chocolate",
+      "preheat\nto 180&nbsp;°C,\ntop + bottom",
       "bake\n180&nbsp;°C\n33 min"
     ],
     "opombe": [

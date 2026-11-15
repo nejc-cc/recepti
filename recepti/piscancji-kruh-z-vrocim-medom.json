@@ -5,7 +5,6 @@
   "povzetek": "Prepolovljen hlebec s česnovim maslom, mozzarello in piščancem v pikantnem medu; 10–15 min na 190 °C, zraven medeno-česnov aioli.",
   "opis": "Za <strong>{kolicina}</strong>. Pet sklopov: pikanten med, začinjen piščanec, česnovo maslo, aioli in obloženi hlebec. Vsak sklop ima svoj stolpec, nato gre vse skupaj v pečico. Beri po vrsticah: sestavine levo, postopek se pomika v desno.",
   "osnova": {"kolicina": 1, "oblike": ["hlebec", "hlebca", "hlebce", "hlebcev"]},
-  "predgretje": "Pečico ogrej na 190&nbsp;°C — zgornji + spodnji grelec",
   "pecica": {"temperatura": 190, "minute": 10, "program": "top_bottom", "hitro_predgretje": true},
   "sestavine": [
     {"kol": 113, "enota": "g", "ime": "medu", "kratko": "med", "nakup": "Med"},
@@ -51,6 +50,7 @@
     {"besedilo": "zmešaj\nin ohladi", "vrstice": [28, 33]},
     {"besedilo": "prereži po dolžini\nin premaži", "vrstice": [18, 24]},
     {"besedilo": "obloži\nin potresi", "vrstice": [1, 26]},
+    {"besedilo": "ogrej pečico\nna 190&nbsp;°C,\nzgoraj + spodaj"},
     {"besedilo": "peci\n190&nbsp;°C\n10–15 min", "vrstice": [1, 26]},
     {"besedilo": "prelij s preostalim\nmedom in potresi", "vrstice": [1, 27]},
     {"besedilo": "postrezi\nz aiolijem", "vrstice": [1, 33], "slog": "zakljucek"}
@@ -70,7 +70,6 @@
     "naslov": "Hot honey garlic chicken bread",
     "povzetek": "A split loaf with garlic butter, mozzarella and hot honey chicken; 10–15 min at 190 °C, with a hot honey garlic aioli on the side.",
     "opis": "Makes <strong>{kolicina}</strong>. Five components: hot honey, seasoned chicken, garlic butter, aioli and the loaded loaf. Each component has its own column, then everything goes into the oven together. Read row by row: ingredients on the left, the method moves to the right.",
-    "predgretje": "Preheat the oven to 190&nbsp;°C — top and bottom heat",
     "osnova": {"oblike": ["loaf", "loaves"]},
     "sestavine": [
       {"ime": "honey", "kratko": "honey"},
@@ -115,6 +114,7 @@
       "mix\nand chill",
       "split lengthways\nand spread",
       "layer up\nand scatter",
+      "preheat\nto 190&nbsp;°C,\ntop + bottom",
       "bake\n190&nbsp;°C\n10–15 min",
       "drizzle with the rest\nand garnish",
       "serve\nwith the aioli"

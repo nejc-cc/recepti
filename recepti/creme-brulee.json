@@ -5,7 +5,6 @@
   "povzetek": "Svilnata smetanova krema iz osmih rumenjakov; 1 h na 120 °C v vodni kopeli, 8 ur hlajenja, na koncu karamelizirana skorjica.",
   "opis": "Za <strong>{kolicina}</strong> — šest do osem ramekinov po 120 ml. Vročo smetano po žlicah vmešaš v rumenjake, precediš in počasi zapečeš v vodni kopeli. Sladica se pripravi dan prej. Beri po vrsticah: sestavine levo, postopek se pomika v desno.",
   "osnova": {"kolicina": 8, "oblike": ["porcijo", "porciji", "porcije", "porcij"]},
-  "predgretje": "Pečico ogrej na 120&nbsp;°C",
   "pecica": {"temperatura": 120, "minute": 60, "program": "top_bottom", "hitro_predgretje": true},
   "sestavine": [
     {"kol": 8, "ime": ["rumenjak", "rumenjaka", "rumenjaki", "rumenjakov"], "kratko": "rumenjaki", "nakup": "Jajca", "hranilo": "rumenjak"},
@@ -20,6 +19,7 @@
     {"besedilo": "temperiraj\nin zmešaj", "vrstice": [1, 3]},
     {"besedilo": "precedi", "vrstice": [1, 3]},
     {"besedilo": "vmešaj", "vrstice": [1, 4]},
+    {"besedilo": "ogrej pečico\nna 120&nbsp;°C"},
     {"besedilo": "peci\n120&nbsp;°C\n1 h\nv vodni kopeli", "vrstice": [1, 4]},
     {"besedilo": "hladi\n8 ur", "vrstice": [1, 4], "slog": "tih"},
     {"besedilo": "potresi\nin karameliziraj", "vrstice": [1, 5], "slog": "zakljucek"}
@@ -36,7 +36,6 @@
     "naslov": "Crème brûlée",
     "povzetek": "A silky cream custard made with eight yolks; 1 h at 120 °C in a water bath, 8 hours chilling, a caramelised crust to finish.",
     "opis": "For <strong>{kolicina}</strong> — six to eight 120 ml ramekins. Whisk the hot cream into the yolks a spoonful at a time, strain, and bake slowly in a water bath. Make it the day before. Read row by row: ingredients on the left, the method moves to the right.",
-    "predgretje": "Preheat the oven to 120&nbsp;°C",
     "osnova": {"oblike": ["serving", "servings"]},
     "sestavine": [
       {"ime": ["egg yolk", "egg yolks"], "kratko": "egg yolks"},
@@ -51,6 +50,7 @@
       "temper\nand mix",
       "strain",
       "stir in",
+      "preheat\nto 120&nbsp;°C",
       "bake\n120&nbsp;°C\n1 h\nin a water bath",
       "chill\n8 hours",
       "sprinkle\nand caramelise"

@@ -10,7 +10,6 @@
     "oblike_gumb": ["porcija", "porciji", "porcije", "porcij"]
   },
   "izbire": [1, 2, 3],
-  "predgretje": "Pečico ogrej na 180&nbsp;°C — zgornji + spodnji grelec",
   "pecica": {"temperatura": 180, "minute": 40, "program": "top_bottom", "hitro_predgretje": true},
   "sestavine": [
     {"kol": 2, "ime": ["banana", "banani", "banane", "banan"], "kratko": "banane", "nakup": "Banane"},
@@ -27,6 +26,7 @@
     {"besedilo": "vmešaj", "vrstice": [1, 2]},
     {"besedilo": "dodaj\nin zmešaj", "vrstice": [1, 5]},
     {"besedilo": "vmešaj\nali potresi\npo vrhu", "vrstice": [1, 7]},
+    {"besedilo": "ogrej pečico\nna 180&nbsp;°C,\nzgoraj + spodaj"},
     {"besedilo": "peci\n180&nbsp;°C\n40 min", "vrstice": [1, 7], "slog": "zakljucek"}
   ],
   "opombe": [
@@ -41,7 +41,6 @@
     "naslov": "Baked oats",
     "povzetek": "Mashed bananas and eggs, oats and chocolate protein powder, fruit or chocolate as you like; 40 min at 180 °C.",
     "opis": "For <strong>{kolicina}</strong> — one tray is a 20 &times; 30 cm dish. Everything goes into one bowl: mash the bananas, stir in the eggs, add the dry ingredients and the milk, and finally the fruit or chocolate. Read row by row: ingredients on the left, the method moves to the right.",
-    "predgretje": "Preheat the oven to 180&nbsp;°C — top and bottom heat",
     "osnova": {"oblike": ["tray", "trays"]},
     "sestavine": [
       {"ime": ["banana", "bananas"], "kratko": "bananas"},
@@ -52,7 +51,14 @@
       {"ime": "fruit of your choice", "kratko": "fruit"},
       {"ime": "dark chocolate, chopped", "kratko": "dark chocolate"}
     ],
-    "koraki": ["mash", "stir in", "add\nand mix", "fold in\nor sprinkle\non top", "bake\n180&nbsp;°C\n40 min"],
+    "koraki": [
+      "mash",
+      "stir in",
+      "add\nand mix",
+      "fold in\nor sprinkle\non top",
+      "preheat\nto 180&nbsp;°C,\ntop + bottom",
+      "bake\n180&nbsp;°C\n40 min"
+    ],
     "opombe": [
       "Tin <strong>20 &times; 30 cm</strong>; the mixture in it is about 2–3 cm deep. For a larger quantity choose a tin that keeps the mixture the same depth — then 40 minutes at 180 &deg;C still holds.",
       "Conversion used: <strong>1 cup crushed rolled oats &asymp; 100 g</strong>, <strong>1 cup protein powder &asymp; 110 g</strong>, <strong>1 cup = 240 ml</strong>.",
