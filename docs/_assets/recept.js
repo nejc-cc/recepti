@@ -507,7 +507,14 @@
           var v = s.skaliraj === false ? s.kol : s.kol * faktor(n);
           kol = stevilo(v).replace('.', ',') + (s.enota ? ' ' + s.enota : '');
         }
-        if (typeof s.nakup_kolicina === 'string') kol = vstavi(s.nakup_kolicina, n);
+        /* "{200} g (testo + sneg)": stevilo v zavitih oklepajih velja za
+           osnovno kolicino in se preracuna - za vsoto vec vrstic istega
+           nakupa, ki mora slediti gumbom kolicine. */
+        if (typeof s.nakup_kolicina === 'string') {
+          kol = vstavi(s.nakup_kolicina.replace(/\{(\d+(?:[.,]\d+)?)\}/g, function (m, x) {
+            return stevilo(Number(x.replace(',', '.')) * faktor(n)).replace('.', ',');
+          }), n);
+        }
         return { ime: velikaZac(vstavi(ime, n)), kolicina: kol };
       });
     (RS.predlogi || []).forEach(function (p) {

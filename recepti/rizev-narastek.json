@@ -16,7 +16,7 @@
     {"kol": 1000, "enota": "ml", "ime": "mleka", "kratko": "mleko", "nakup": "Mleko"},
     {"kol": 1, "ime": ["ščepec soli", "ščepca soli", "ščepci soli", "ščepcev soli"], "kratko": "sol", "nakup": false},
     {"kol": 200, "enota": "g", "ime": "okroglega riža za mlečni riž", "kratko": "riž", "nakup": "Riž"},
-    {"kol": 60, "enota": "g", "ime": "zmehčanega masla", "kratko": "maslo", "nakup": "Maslo", "nakup_kolicina": "60 g + za pekač"},
+    {"kol": 60, "enota": "g", "ime": "zmehčanega masla", "kratko": "maslo", "nakup": "Maslo", "nakup_kolicina": "{60} g + za pekač"},
     {"kol": 40, "enota": "g", "ime": "sladkorja za penasto maso", "kratko": "sladkor za maso", "nakup": "Kristalni sladkor", "hranilo": "kristalni sladkor"},
     {"kol": 10, "enota": "g", "ime": "vanilijevega sladkorja", "kratko": "vanilijev sladkor", "nakup": "Vanilijev sladkor"},
     {"kol": 3, "ime": ["rumenjak", "rumenjaka", "rumenjaki", "rumenjakov"], "kratko": "rumenjaki", "nakup": "Jajca", "hranilo": "rumenjak"},

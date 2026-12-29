@@ -41,6 +41,11 @@ Za enotno obliko: `python orodja/oblikuj.py recepti/<ime>.json`.
                 nakup_kolicina: "{n} × 400 g" -> kolicina, kot naj se zapise na
                        nakupovalni seznam, ce se razlikuje od kol+enota
                        (npr. kupujes konzerve, v receptu pa je odcejena teza)
+                       "{200} g (testo + sneg)" -> stevilo v zavitih oklepajih
+                       velja za osnovno kolicino in se preracuna z gumbi; za
+                       vsoto vrstic z istim nakupom (ostale dobijo nakup: false).
+                       Brez {n} ali {stevilo} je nakup_kolicina zamrznjena -
+                       recept z izbire jo rabi s preracunom.
                 hranilo: kljuc v docs/_assets/hranila.js, ce se razlikuje od nakupa
                        (rumenjak ima nakup "Jajca", hranilo "rumenjak");
                        false -> ne steje se v hranilno vrednost (sadje po zelji,
