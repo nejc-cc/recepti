@@ -93,6 +93,8 @@ window.RECEPTI_HRANILA = {
     "mleko": { "en": "Milk", "kcal": 64, "b": 3.3, "ml": 1.03, "opomba": "polnomastno 3,5 %" },
     "sladka smetana": { "en": "Whipping cream", "kcal": 337, "b": 2.1, "opomba": "35 % m. m." },
     "kisla smetana": { "en": "Sour cream", "kcal": 205, "b": 2.8, "opomba": "20 % m. m." },
+    "evaporirano mleko": { "en": "Evaporated milk", "kcal": 134, "b": 6.8, "opomba": "nesladkano kondenzirano, 7,5 % m. m. (USDA)" },
+    "sladkano kondenzirano mleko": { "en": "Sweetened condensed milk", "kcal": 321, "b": 7.9, "opomba": "8 % m. m. (USDA)" },
     "maslo": { "en": "Butter", "kcal": 717, "b": 0.9 },
     "rastlinsko mleko": { "en": "Plant milk", "kcal": 46, "b": 1.0, "ml": 1.03, "opomba": "ovseni napitek (Oatly Original); sojin ima več beljakovin, mandljev manj kalorij" },
     "rastlinsko maslo": { "en": "Vegan butter", "kcal": 665, "b": 0.5, "opomba": "rastlinski blok za peko (Naturli Vegan Block)" },
